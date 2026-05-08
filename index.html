@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>H1B Sponsor Radar</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#top" aria-label="H1B Sponsor Radar">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span>
+            <strong>H1B Sponsor Radar</strong>
+            <small>Marketing · BD · AE · Data Analyst</small>
+          </span>
+        </a>
+        <nav class="source-links" aria-label="数据源">
+          <a href="https://www.dol.gov/agencies/eta/foreign-labor/performance" target="_blank" rel="noreferrer">DOL OFLC</a>
+          <a href="https://www.uscis.gov/tools/reports-and-studies/h-1b-employer-data-hub" target="_blank" rel="noreferrer">USCIS Hub</a>
+        </nav>
+      </header>
+
+      <main id="top" class="workspace">
+        <section class="overview" aria-labelledby="overview-title">
+          <div class="overview-copy">
+            <p class="eyebrow">FY2025 + FY2026 Q1 · Certified H-1B LCA</p>
+            <h1 id="overview-title">全美 H1B sponsor 公司与目标岗位雷达</h1>
+            <p class="lede">
+              聚焦 marketing、business development、account executive 和 data analyst。覆盖大厂、中小公司、中国相关公司和合资企业，再跳转到实时职位搜索。
+            </p>
+          </div>
+          <div class="signal-board" aria-label="H1B sponsor signal summary">
+            <div class="signal-header">
+              <span>Target signal</span>
+              <strong id="signalTotal">0</strong>
+            </div>
+            <div id="signalBars" class="signal-bars"></div>
+          </div>
+        </section>
+
+        <section class="dashboard" aria-label="H1B sponsor dashboard">
+          <aside class="control-panel" aria-label="筛选器">
+            <div class="section-head compact">
+              <span>Role Focus</span>
+              <strong id="activeRoleName">Marketing / Growth</strong>
+            </div>
+            <div id="roleTabs" class="role-tabs" role="tablist" aria-label="岗位类型"></div>
+
+            <label class="field">
+              <span>公司 / 职位关键词</span>
+              <input id="searchInput" type="search" placeholder="Amazon, analyst, account..." autocomplete="off" />
+            </label>
+
+            <label class="field">
+              <span>Worksite State</span>
+              <select id="stateSelect">
+                <option value="all">All states</option>
+              </select>
+            </label>
+
+            <div class="filter-grid">
+              <label class="field">
+                <span>Company Size</span>
+                <select id="tierSelect">
+                  <option value="all">All sizes</option>
+                  <option value="small">Small sponsor</option>
+                  <option value="mid">Mid sponsor</option>
+                  <option value="large">Large sponsor</option>
+                </select>
+              </label>
+
+              <label class="field">
+                <span>China / JV</span>
+                <select id="chinaSelect">
+                  <option value="all">All companies</option>
+                  <option value="china">China-linked / JV</option>
+                  <option value="nonchina">Other companies</option>
+                </select>
+              </label>
+            </div>
+
+            <label class="field">
+              <span>Sort</span>
+              <select id="sortSelect">
+                <option value="score">Sponsor signal</option>
+                <option value="positions">Positions</option>
+                <option value="small">Small-first</option>
+                <option value="entry">Entry-first</option>
+                <option value="salary">Median salary</option>
+                <option value="latest">Latest decision</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Experience</span>
+              <select id="experienceSelect">
+                <option value="all">All levels</option>
+                <option value="entry">Entry / 0-2 yrs / Specialist</option>
+                <option value="mixed">Mixed</option>
+                <option value="experienced">Experienced</option>
+              </select>
+            </label>
+
+            <div class="filter-grid">
+              <label class="field">
+                <span>Language</span>
+                <select id="languageSelect">
+                  <option value="all">All language</option>
+                  <option value="mandarin">Mandarin / Bilingual</option>
+                </select>
+              </label>
+
+              <label class="field">
+                <span>Work Mode</span>
+                <select id="workModeSelect">
+                  <option value="all">Remote / Onsite / Hybrid</option>
+                  <option value="remote">Remote signal</option>
+                  <option value="hybrid">Hybrid signal</option>
+                  <option value="onsite">Onsite signal</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="source-note">
+              <span>口径</span>
+              <p id="sourceScope"></p>
+            </div>
+          </aside>
+
+          <section class="main-panel" aria-live="polite">
+            <div class="metric-strip" id="metricStrip"></div>
+
+            <div class="split-panel">
+              <div class="chart-block">
+                <div class="section-head">
+                  <span>Top States</span>
+                  <strong>岗位位置</strong>
+                </div>
+                <div id="stateChart" class="bar-chart"></div>
+              </div>
+              <div class="chart-block">
+                <div class="section-head">
+                  <span>Top Titles</span>
+                  <strong>职位名称</strong>
+                </div>
+                <div id="titleChart" class="bar-chart"></div>
+              </div>
+            </div>
+
+            <div class="table-panel">
+              <div class="table-toolbar">
+                <div>
+                  <span class="table-kicker" id="resultCount">Company database</span>
+                  <h2 id="tableTitle">Sponsor companies</h2>
+                </div>
+                <div class="toolbar-actions">
+                  <button id="prevPage" class="ghost-button" type="button">上一页</button>
+                  <span id="pageLabel" class="page-label">1 / 1</span>
+                  <button id="nextPage" class="ghost-button" type="button">下一页</button>
+                  <button id="copyQuery" class="ghost-button" type="button">复制搜索式</button>
+                </div>
+              </div>
+              <div class="company-table">
+                <div class="table-row table-head" aria-hidden="true">
+                  <span>Company</span>
+                  <span>Signal</span>
+                  <span>Positions</span>
+                  <span>Salary</span>
+                  <span>States</span>
+                  <span>Careers</span>
+                </div>
+                <div id="companyRows"></div>
+              </div>
+            </div>
+          </section>
+
+          <aside class="insight-panel" aria-label="行动清单">
+            <div class="section-head compact">
+              <span>Best Bets</span>
+              <strong>优先投递</strong>
+            </div>
+            <div id="spotlightList" class="spotlight-list"></div>
+
+            <div class="playbook">
+              <span>Search Pack</span>
+              <p id="searchPack"></p>
+              <a id="googleSearch" class="action-link" href="#" target="_blank" rel="noreferrer">Google Jobs</a>
+              <a id="linkedinSearch" class="action-link" href="#" target="_blank" rel="noreferrer">LinkedIn Jobs</a>
+            </div>
+          </aside>
+        </section>
+      </main>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
